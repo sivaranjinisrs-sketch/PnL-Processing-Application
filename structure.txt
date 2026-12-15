@@ -1,0 +1,371 @@
+Folder PATH listing for volume Windows
+Volume serial number is 8E63-FBC1
+C:.
+¦   PnLReportProcessing.slnx
+¦   structure.txt
+¦   
++---PnL.Application
+¦   ¦   PnL.Application.csproj
+¦   ¦   
+¦   +---bin
+¦   ¦   +---Debug
+¦   ¦       +---net10.0
+¦   ¦               PnL.Application.deps.json
+¦   ¦               PnL.Application.dll
+¦   ¦               PnL.Application.pdb
+¦   ¦               PnL.Domain.dll
+¦   ¦               PnL.Domain.pdb
+¦   ¦               
+¦   +---DTO
+¦   ¦       PnLCSVRow.cs
+¦   ¦       
+¦   +---Interfaces
+¦   ¦       IPnLNotificationService.cs
+¦   ¦       IPnLRepository.cs
+¦   ¦       IPnLService.cs
+¦   ¦       
+¦   +---obj
+¦   ¦   ¦   PnL.Application.csproj.nuget.dgspec.json
+¦   ¦   ¦   PnL.Application.csproj.nuget.g.props
+¦   ¦   ¦   PnL.Application.csproj.nuget.g.targets
+¦   ¦   ¦   project.assets.json
+¦   ¦   ¦   project.nuget.cache
+¦   ¦   ¦   
+¦   ¦   +---Debug
+¦   ¦       +---net10.0
+¦   ¦           ¦   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+¦   ¦           ¦   PnL.Appl.C2FFA624.Up2Date
+¦   ¦           ¦   PnL.Application.AssemblyInfo.cs
+¦   ¦           ¦   PnL.Application.AssemblyInfoInputs.cache
+¦   ¦           ¦   PnL.Application.assets.cache
+¦   ¦           ¦   PnL.Application.csproj.AssemblyReference.cache
+¦   ¦           ¦   PnL.Application.csproj.BuildWithSkipAnalyzers
+¦   ¦           ¦   PnL.Application.csproj.CoreCompileInputs.cache
+¦   ¦           ¦   PnL.Application.csproj.FileListAbsolute.txt
+¦   ¦           ¦   PnL.Application.dll
+¦   ¦           ¦   PnL.Application.GeneratedMSBuildEditorConfig.editorconfig
+¦   ¦           ¦   PnL.Application.GlobalUsings.g.cs
+¦   ¦           ¦   PnL.Application.pdb
+¦   ¦           ¦   
+¦   ¦           +---ref
+¦   ¦           ¦       PnL.Application.dll
+¦   ¦           ¦       
+¦   ¦           +---refint
+¦   ¦                   PnL.Application.dll
+¦   ¦                   
+¦   +---Services
+¦           PnLService.cs
+¦           
++---PnL.Domain
+¦   ¦   PnL.Domain.csproj
+¦   ¦   
+¦   +---bin
+¦   ¦   +---Debug
+¦   ¦       +---net10.0
+¦   ¦               PnL.Domain.deps.json
+¦   ¦               PnL.Domain.dll
+¦   ¦               PnL.Domain.pdb
+¦   ¦               
+¦   +---Entities
+¦   ¦       PnLRecord.cs
+¦   ¦       
+¦   +---obj
+¦       ¦   PnL.Domain.csproj.nuget.dgspec.json
+¦       ¦   PnL.Domain.csproj.nuget.g.props
+¦       ¦   PnL.Domain.csproj.nuget.g.targets
+¦       ¦   project.assets.json
+¦       ¦   project.nuget.cache
+¦       ¦   
+¦       +---Debug
+¦           +---net10.0
+¦               ¦   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+¦               ¦   PnL.Domain.AssemblyInfo.cs
+¦               ¦   PnL.Domain.AssemblyInfoInputs.cache
+¦               ¦   PnL.Domain.assets.cache
+¦               ¦   PnL.Domain.csproj.BuildWithSkipAnalyzers
+¦               ¦   PnL.Domain.csproj.CoreCompileInputs.cache
+¦               ¦   PnL.Domain.csproj.FileListAbsolute.txt
+¦               ¦   PnL.Domain.csproj.Up2Date
+¦               ¦   PnL.Domain.dll
+¦               ¦   PnL.Domain.GeneratedMSBuildEditorConfig.editorconfig
+¦               ¦   PnL.Domain.GlobalUsings.g.cs
+¦               ¦   PnL.Domain.pdb
+¦               ¦   
+¦               +---ref
+¦               ¦       PnL.Domain.dll
+¦               ¦       
+¦               +---refint
+¦                       PnL.Domain.dll
+¦                       
++---PnL.Infrastructure
+¦   ¦   PnL.Infrastructure.csproj
+¦   ¦   
+¦   +---bin
+¦   ¦   +---Debug
+¦   ¦       +---net10.0
+¦   ¦               PnL.Application.dll
+¦   ¦               PnL.Application.pdb
+¦   ¦               PnL.Domain.dll
+¦   ¦               PnL.Domain.pdb
+¦   ¦               PnL.Infrastructure.deps.json
+¦   ¦               PnL.Infrastructure.dll
+¦   ¦               PnL.Infrastructure.pdb
+¦   ¦               PnL.Infrastructure.runtimeconfig.dev.json
+¦   ¦               PnL.Infrastructure.runtimeconfig.json
+¦   ¦               
+¦   +---Database
+¦   ¦       PnLDbContext.cs
+¦   ¦       
+¦   +---Messaging
+¦   ¦       PnLMessageConsumer.cs
+¦   ¦       
+¦   +---obj
+¦   ¦   ¦   PnL.Infrastructure.csproj.nuget.dgspec.json
+¦   ¦   ¦   PnL.Infrastructure.csproj.nuget.g.props
+¦   ¦   ¦   PnL.Infrastructure.csproj.nuget.g.targets
+¦   ¦   ¦   project.assets.json
+¦   ¦   ¦   project.nuget.cache
+¦   ¦   ¦   
+¦   ¦   +---Debug
+¦   ¦       +---net10.0
+¦   ¦           ¦   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+¦   ¦           ¦   PnL.Infr.09A0C6A9.Up2Date
+¦   ¦           ¦   PnL.Infrastructure.AssemblyInfo.cs
+¦   ¦           ¦   PnL.Infrastructure.AssemblyInfoInputs.cache
+¦   ¦           ¦   PnL.Infrastructure.assets.cache
+¦   ¦           ¦   PnL.Infrastructure.csproj.AssemblyReference.cache
+¦   ¦           ¦   PnL.Infrastructure.csproj.BuildWithSkipAnalyzers
+¦   ¦           ¦   PnL.Infrastructure.csproj.CoreCompileInputs.cache
+¦   ¦           ¦   PnL.Infrastructure.csproj.FileListAbsolute.txt
+¦   ¦           ¦   PnL.Infrastructure.dll
+¦   ¦           ¦   PnL.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+¦   ¦           ¦   PnL.Infrastructure.genruntimeconfig.cache
+¦   ¦           ¦   PnL.Infrastructure.GlobalUsings.g.cs
+¦   ¦           ¦   PnL.Infrastructure.pdb
+¦   ¦           ¦   
+¦   ¦           +---ref
+¦   ¦           ¦       PnL.Infrastructure.dll
+¦   ¦           ¦       
+¦   ¦           +---refint
+¦   ¦                   PnL.Infrastructure.dll
+¦   ¦                   
+¦   +---Repositories
+¦           PnLRepositroy.cs
+¦           
++---PnLReportProcessing
+    ¦   appsettings.Development.json
+    ¦   appsettings.json
+    ¦   PnLReportProcessing.csproj
+    ¦   PnLReportProcessing.csproj.user
+    ¦   PnLReportProcessing.http
+    ¦   Program.cs
+    ¦   
+    +---bin
+    ¦   +---Debug
+    ¦       +---net10.0
+    ¦           ¦   appsettings.Development.json
+    ¦           ¦   appsettings.json
+    ¦           ¦   Azure.Core.dll
+    ¦           ¦   Azure.Identity.dll
+    ¦           ¦   CsvHelper.dll
+    ¦           ¦   Microsoft.AspNetCore.OpenApi.dll
+    ¦           ¦   Microsoft.Bcl.AsyncInterfaces.dll
+    ¦           ¦   Microsoft.Data.SqlClient.dll
+    ¦           ¦   Microsoft.EntityFrameworkCore.Abstractions.dll
+    ¦           ¦   Microsoft.EntityFrameworkCore.dll
+    ¦           ¦   Microsoft.EntityFrameworkCore.Relational.dll
+    ¦           ¦   Microsoft.EntityFrameworkCore.SqlServer.dll
+    ¦           ¦   Microsoft.Identity.Client.Broker.dll
+    ¦           ¦   Microsoft.Identity.Client.dll
+    ¦           ¦   Microsoft.Identity.Client.Extensions.Msal.dll
+    ¦           ¦   Microsoft.Identity.Client.NativeInterop.dll
+    ¦           ¦   Microsoft.IdentityModel.Abstractions.dll
+    ¦           ¦   Microsoft.IdentityModel.JsonWebTokens.dll
+    ¦           ¦   Microsoft.IdentityModel.Logging.dll
+    ¦           ¦   Microsoft.IdentityModel.Protocols.dll
+    ¦           ¦   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+    ¦           ¦   Microsoft.IdentityModel.Tokens.dll
+    ¦           ¦   Microsoft.OpenApi.dll
+    ¦           ¦   Microsoft.SqlServer.Server.dll
+    ¦           ¦   PnL.Application.dll
+    ¦           ¦   PnL.Application.pdb
+    ¦           ¦   PnL.Domain.dll
+    ¦           ¦   PnL.Domain.pdb
+    ¦           ¦   PnL.Infrastructure.dll
+    ¦           ¦   PnL.Infrastructure.pdb
+    ¦           ¦   PnLReportProcessing.deps.json
+    ¦           ¦   PnLReportProcessing.dll
+    ¦           ¦   PnLReportProcessing.exe
+    ¦           ¦   PnLReportProcessing.pdb
+    ¦           ¦   PnLReportProcessing.runtimeconfig.dev.json
+    ¦           ¦   PnLReportProcessing.runtimeconfig.json
+    ¦           ¦   PnLReportProcessing.staticwebassets.endpoints.json
+    ¦           ¦   PnLReportProcessing.staticwebassets.runtime.json
+    ¦           ¦   RabbitMQ.Client.dll
+    ¦           ¦   Swashbuckle.AspNetCore.Swagger.dll
+    ¦           ¦   Swashbuckle.AspNetCore.SwaggerGen.dll
+    ¦           ¦   Swashbuckle.AspNetCore.SwaggerUI.dll
+    ¦           ¦   System.ClientModel.dll
+    ¦           ¦   System.Configuration.ConfigurationManager.dll
+    ¦           ¦   System.IdentityModel.Tokens.Jwt.dll
+    ¦           ¦   System.Memory.Data.dll
+    ¦           ¦   System.Security.Cryptography.ProtectedData.dll
+    ¦           ¦   
+    ¦           +---cs
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---de
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---es
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---fr
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---it
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---ja
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---ko
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---pl
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---pt-BR
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---ru
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---runtimes
+    ¦           ¦   +---linux-x64
+    ¦           ¦   ¦   +---native
+    ¦           ¦   ¦           libmsalruntime.so
+    ¦           ¦   ¦           
+    ¦           ¦   +---osx-arm64
+    ¦           ¦   ¦   +---native
+    ¦           ¦   ¦           msalruntime_arm64.dylib
+    ¦           ¦   ¦           
+    ¦           ¦   +---osx-x64
+    ¦           ¦   ¦   +---native
+    ¦           ¦   ¦           msalruntime.dylib
+    ¦           ¦   ¦           
+    ¦           ¦   +---unix
+    ¦           ¦   ¦   +---lib
+    ¦           ¦   ¦       +---net9.0
+    ¦           ¦   ¦               Microsoft.Data.SqlClient.dll
+    ¦           ¦   ¦               
+    ¦           ¦   +---win
+    ¦           ¦   ¦   +---lib
+    ¦           ¦   ¦       +---net9.0
+    ¦           ¦   ¦               Microsoft.Data.SqlClient.dll
+    ¦           ¦   ¦               
+    ¦           ¦   +---win-arm64
+    ¦           ¦   ¦   +---native
+    ¦           ¦   ¦           Microsoft.Data.SqlClient.SNI.dll
+    ¦           ¦   ¦           msalruntime_arm64.dll
+    ¦           ¦   ¦           
+    ¦           ¦   +---win-x64
+    ¦           ¦   ¦   +---native
+    ¦           ¦   ¦           Microsoft.Data.SqlClient.SNI.dll
+    ¦           ¦   ¦           msalruntime.dll
+    ¦           ¦   ¦           
+    ¦           ¦   +---win-x86
+    ¦           ¦       +---native
+    ¦           ¦               Microsoft.Data.SqlClient.SNI.dll
+    ¦           ¦               msalruntime_x86.dll
+    ¦           ¦               
+    ¦           +---tr
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---zh-Hans
+    ¦           ¦       Microsoft.Data.SqlClient.resources.dll
+    ¦           ¦       
+    ¦           +---zh-Hant
+    ¦                   Microsoft.Data.SqlClient.resources.dll
+    ¦                   
+    +---Controllers
+    ¦       PnLController.cs
+    ¦       
+    +---Hubs
+    ¦       PnLHub.cs
+    ¦       
+    +---obj
+    ¦   ¦   PnLReportProcessing.csproj.nuget.dgspec.json
+    ¦   ¦   PnLReportProcessing.csproj.nuget.g.props
+    ¦   ¦   PnLReportProcessing.csproj.nuget.g.targets
+    ¦   ¦   project.assets.json
+    ¦   ¦   project.nuget.cache
+    ¦   ¦   
+    ¦   +---Debug
+    ¦       +---net10.0
+    ¦           ¦   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+    ¦           ¦   ApiEndpoints.json
+    ¦           ¦   apphost.exe
+    ¦           ¦   PnLRepor.87810C8D.Up2Date
+    ¦           ¦   PnLReportProcessing.AssemblyInfo.cs
+    ¦           ¦   PnLReportProcessing.AssemblyInfoInputs.cache
+    ¦           ¦   PnLReportProcessing.assets.cache
+    ¦           ¦   PnLReportProcessing.csproj.AssemblyReference.cache
+    ¦           ¦   PnLReportProcessing.csproj.BuildWithSkipAnalyzers
+    ¦           ¦   PnLReportProcessing.csproj.CoreCompileInputs.cache
+    ¦           ¦   PnLReportProcessing.csproj.FileListAbsolute.txt
+    ¦           ¦   PnLReportProcessing.dll
+    ¦           ¦   PnLReportProcessing.GeneratedMSBuildEditorConfig.editorconfig
+    ¦           ¦   PnLReportProcessing.genruntimeconfig.cache
+    ¦           ¦   PnLReportProcessing.GlobalUsings.g.cs
+    ¦           ¦   PnLReportProcessing.MvcApplicationPartsAssemblyInfo.cache
+    ¦           ¦   PnLReportProcessing.MvcApplicationPartsAssemblyInfo.cs
+    ¦           ¦   PnLReportProcessing.pdb
+    ¦           ¦   rbcswa.dswa.cache.json
+    ¦           ¦   rjsmcshtml.dswa.cache.json
+    ¦           ¦   rjsmrazor.dswa.cache.json
+    ¦           ¦   rpswa.dswa.cache.json
+    ¦           ¦   staticwebassets.build.endpoints.json
+    ¦           ¦   staticwebassets.build.json
+    ¦           ¦   staticwebassets.build.json.cache
+    ¦           ¦   staticwebassets.development.json
+    ¦           ¦   staticwebassets.references.upToDateCheck.txt
+    ¦           ¦   staticwebassets.removed.txt
+    ¦           ¦   swae.build.ex.cache
+    ¦           ¦   
+    ¦           +---compressed
+    ¦           ¦       5go2yqec9b-{0}-tchfgznwy8-tchfgznwy8.gz
+    ¦           ¦       6dqzqx9vgb-{0}-ysew0n4kjn-ysew0n4kjn.gz
+    ¦           ¦       dt7rh5uoas-{0}-v1vy2to33n-v1vy2to33n.gz
+    ¦           ¦       nufiekg1jx-{0}-eieeu86mtn-eieeu86mtn.gz
+    ¦           ¦       
+    ¦           +---EndpointInfo
+    ¦           ¦       PnLReportProcessing.json
+    ¦           ¦       PnLReportProcessing.OpenApiFiles.cache
+    ¦           ¦       
+    ¦           +---HotReload
+    ¦           ¦       browser-tools-key.private.json
+    ¦           ¦       browser-tools-key.public.json
+    ¦           ¦       Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+    ¦           ¦       Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+    ¦           ¦       Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+    ¦           ¦       
+    ¦           +---jsmodules
+    ¦           ¦       jsmodules.build.manifest.json
+    ¦           ¦       
+    ¦           +---ref
+    ¦           ¦       PnLReportProcessing.dll
+    ¦           ¦       
+    ¦           +---refint
+    ¦           ¦       PnLReportProcessing.dll
+    ¦           ¦       
+    ¦           +---scopedcss
+    ¦           ¦       scopedcss.cache
+    ¦           ¦       
+    ¦           +---staticwebassets
+    +---Properties
+    ¦       launchSettings.json
+    ¦       
+    +---Services
+            PnLNotificationService.cs
+            

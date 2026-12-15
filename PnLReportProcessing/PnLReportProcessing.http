@@ -1,0 +1,6 @@
+@PnLReportProcessing_HostAddress = http://localhost:5004
+
+GET {{PnLReportProcessing_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
