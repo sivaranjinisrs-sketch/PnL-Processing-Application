@@ -1,0 +1,166 @@
+
+<div class="dashboard">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1>PnL Processing Dashboard</h1>
+      <p>Profit and Loss Monitoring System</p>
+    </div>
+  </header>
+
+  
+<!-- Upload and Download Section -->
+<section class="file-operations">
+
+  <div class="operation-card">
+    <h3>Upload PnL</h3>
+    <p class="section-description">
+      Upload Data File
+    </p>
+
+    <div class="operation-controls">
+      <input
+        type="file"
+        accept=".csv"
+        (change)="onFileSelected($event)"
+      />
+
+      <button
+        class="upload-button"
+        (click)="uploadCsv()"
+        [disabled]="!selectedFile">
+        Upload
+      </button>
+    </div>
+
+    <p
+      [style.color]="uploadSuccess ? 'green' : 'red'"
+      [hidden]="!uploadMessage">
+      {{ uploadMessage }}
+    </p>
+  </div>
+
+  <div class="operation-card">
+    <h3>Download PnL</h3>
+    <p class="section-description">
+      Select Report
+    </p>
+
+    <div class="operation-controls">
+      <select [(ngModel)]="selectedReportType">
+        <option value="Valid">Processed Report</option>
+        <option value="Excluded">Excluded Report</option>
+      </select>
+
+      <button
+        class="download-button"
+        (click)="downloadReport(selectedReportType)">
+        Download
+      </button>
+    </div>
+  </div>
+
+</section>
+
+
+  <!-- Summary Cards -->
+  <section class="summary-cards">
+
+    <div class="card">
+      <h3>Total Records</h3>
+      <h2>{{ totalRecords() }}</h2>
+    </div>
+
+    <div class="card valid">
+      <h3>Processed Records</h3>
+      <h2>{{ totalCount }}</h2>
+    </div>
+
+    <div class="card excluded">
+      <h3>Excluded Records</h3>
+      <h2>{{ totalCount_E }}</h2>
+    </div>
+
+  </section>
+
+  <!-- Valid PnL Records -->
+  <section class="records">
+    <h2>Valid PnL Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source System</th>
+          <th>Account Number</th>
+          <th>PnL Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (record of validatedRecords(); track record.recordId) {
+          <tr>
+            <td>{{ record.sourceSystem }}</td>
+            <td>{{ record.accountNumber }}</td>
+            <td>{{ record.pnlAmount }}</td>
+            <td>{{ record.processingStatus }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:15px;">
+
+  <button (click)="previousPage()" [disabled]="pageNumber === 1" style="padding:4px 10px;">
+    Previous
+  </button>
+
+  <span style="padding:4px 10px;">Page {{pageNumber}} of {{totalPages}}</span>
+
+  <button (click)="nextPage()" [disabled]="pageNumber >= totalPages" style="padding:4px 10px;">
+    Next
+  </button>
+
+</div>
+  </section>
+
+  <!-- Excluded PnL Records -->
+  <section class="records">
+    <h2>Excluded PnL Records</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Source System</th>
+          <th>Account Number</th>
+          <th>PnL Amount</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (record of excludedRecords(); track record.recordId) {
+          <tr>
+            <td>{{ record.sourceSystem }}</td>
+            <td>{{ record.accountNumber }}</td>
+            <td>{{ record.pnlAmount }}</td>
+            <td>{{ record.exclusionReason }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+     <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:15px;">
+
+  <button (click)="previousPage_E()" [disabled]="pageNumber_E === 1" style="padding:4px 10px;">
+    Previous
+  </button>
+
+  <span style="padding:4px 10px;">Page {{pageNumber_E}} of {{totalPages_E}}</span>
+
+  <button (click)="nextPage_E()" [disabled]="pageNumber_E >= totalPages_E" style="padding:4px 10px;">
+    Next
+  </button>
+
+</div>
+  </section>
+
+</div>
