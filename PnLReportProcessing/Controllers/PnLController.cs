@@ -3,6 +3,7 @@ using PnL.Application.DTO;
 using PnL.Application.Interfaces;
 using PnL.Application.Services;
 using PnL.Domain.Entities;
+using PnL.Infrastructure.Messaging;
 using System.Text;
 
 namespace PnLReportProcessing.Controllers
@@ -12,20 +13,23 @@ namespace PnLReportProcessing.Controllers
     public class PnLController : ControllerBase
     {
         private readonly IPnLService _pnlService;
+        private readonly PnLMessagePublisher _publisher;
 
-        public PnLController(IPnLService pnlService)
+
+        public PnLController(IPnLService pnlService, PnLMessagePublisher publisher)
         {
             _pnlService = pnlService;
+            _publisher = publisher;
         }
 
 
-        [HttpGet("valid")]
+        [HttpGet("valid-records")]
         // Retrieves all PnL records that passed the business validation.
         // Valid records have a non-zero PnL amount (positive or negative).
         public async Task<IActionResult> GetValidRecords([FromQuery] string? sourceSystem, int pageNumber, int pageSize)
         {
 
-            var records = await _pnlService.GetValidRecordsUsingPagination(pageNumber,pageSize);
+            var records = await _pnlService.GetValidRecordsUsingPagination(pageNumber, pageSize);
             if (!string.IsNullOrWhiteSpace(sourceSystem))
             {
                 records.PnLRecords = records.PnLRecords.Where(x => x.SourceSystem == sourceSystem).ToList();
@@ -41,7 +45,7 @@ namespace PnLReportProcessing.Controllers
             return Ok(records);
         }
 
-        [HttpGet("excluded")]
+        [HttpGet("excluded-records")]
         // Retrieves records that were excluded during processing.
         // Records with zero PnL amount are excluded.
         public async Task<IActionResult> GetExcludedRecords([FromQuery] string? sourceSystem, int pageNumber, int pageSize)
@@ -71,7 +75,8 @@ namespace PnLReportProcessing.Controllers
         }
 
 
-        [HttpPost("upload")]
+        [HttpPost("start-of-day-feed")]
+        // Upload CSV records and save in the DB
         public async Task<IActionResult> UploadCsv(IFormFile file)
         {
             // Check uploaded file
@@ -119,6 +124,7 @@ namespace PnLReportProcessing.Controllers
 
 
         [HttpGet("download")]
+        // Download all saved records from the DB based on reportType
         public async Task<IActionResult> DownloadPnLReport([FromQuery] string reportType)
         {
             if (string.IsNullOrWhiteSpace(reportType))
@@ -162,5 +168,13 @@ namespace PnLReportProcessing.Controllers
             return File(bytes, "text/csv", fileName);
         }
 
+
+        [HttpPost("realtime-feed")]
+        // Publish Message to RabbitMQ 
+        public async Task<IActionResult> PublishMessage([FromBody] PnLCSVRow request)
+        {
+            await _publisher.PublishAsync(request);
+            return Ok("Message published successfully.");
+        }
     }
 }

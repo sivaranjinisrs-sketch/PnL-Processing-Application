@@ -35,6 +35,7 @@ builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection("R
 builder.Services.AddScoped<IPnLRepository, PnLRepositroy>();
 builder.Services.AddScoped<IPnLService, PnLService>();
 builder.Services.AddHostedService<PnLMessageConsumer>();
+builder.Services.AddSingleton<PnLMessagePublisher>();
 builder.Services.AddScoped<IPnLNotificationService, PnLNotificationService>();
 
 var app = builder.Build();

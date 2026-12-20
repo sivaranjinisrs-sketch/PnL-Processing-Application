@@ -15,6 +15,6 @@ namespace PnL.Application.Interfaces
         Task<List<PnLRecord>> GetExcludedRecordsAsync();
         Task<int> GetTotalRecordsCountAsync();
         Task SaveRecordsAsync(List<PnLRecord> records);
-        Task ProcessRecordsAsync(List<PnLCSVRow> rows, string inputSource);
+        Task ProcessRecordsAsync(List<PnLCSVRow> rows, string inputSource,bool notify = true);
     }
 }
