@@ -31,6 +31,7 @@ builder.Services.AddDbContext<PnLDbContext>(options => options.UseSqlServer(buil
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection("RabbitMQ"));
+
 builder.Services.AddScoped<IPnLRepository, PnLRepositroy>();
 builder.Services.AddScoped<IPnLService, PnLService>();
 builder.Services.AddHostedService<PnLMessageConsumer>();
