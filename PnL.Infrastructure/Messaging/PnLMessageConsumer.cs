@@ -5,6 +5,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using PnL.Application.DTO;
 using PnL.Application.Interfaces;
+using PnL.Infrastructure.Database;
+using PnL.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
@@ -49,21 +52,21 @@ namespace PnL.Infrastructure.Messaging
 
             //Create Connection
             await using var connection = await factory.CreateConnectionAsync(stoppingToken);
+
             //Create Channel
             await using var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
+            await DeclareQueuesAsync(channel, stoppingToken);
 
-            await DeclareQueuesAsync(channel,stoppingToken);
             //Create Consumer
             var consumer = new AsyncEventingBasicConsumer(channel);
             //Register ReceivedAsync
             consumer.ReceivedAsync += async (sender, eventArgs) =>
             {
-                await HandleMessageAsync( channel,eventArgs);
+                await HandleMessageAsync(channel, eventArgs);
             };
 
-            await channel.BasicConsumeAsync(queue: queueName,autoAck: false,consumer: consumer);
-
-            await Task.Delay(Timeout.Infinite,stoppingToken);
+            await channel.BasicConsumeAsync(queue: queueName, autoAck: false, consumer: consumer);
+            await Task.Delay(Timeout.Infinite, stoppingToken);
         }
 
 
@@ -107,82 +110,136 @@ namespace PnL.Infrastructure.Messaging
         /// Processes a single RabbitMQ message.
         /// Deserializes the incoming payload, invokes the PnL processing service.
         /// </summary>
-        private async Task HandleMessageAsync(IChannel channel,BasicDeliverEventArgs eventArgs)
+        private async Task HandleMessageAsync(IChannel channel, BasicDeliverEventArgs eventArgs)
         {
+            bool isCommitted = false;
             try
             {
                 var message = Encoding.UTF8.GetString(eventArgs.Body.ToArray());
-
-                var row =JsonSerializer.Deserialize<PnLCSVRow>(message);
-
+                var row = JsonSerializer.Deserialize<PnLCSVRow>(message);
                 if (row == null)
                 {
                     throw new InvalidOperationException("Invalid PnL message");
                 }
 
-                using var scope =_scopeFactory.CreateScope();
+                // Read original MessageId from RabbitMQ
+                var messageId = eventArgs.BasicProperties.MessageId;
+                _logger.LogInformation("Received MessageId: {MessageId}", messageId);
 
+                if (string.IsNullOrWhiteSpace(messageId))
+                {
+                    throw new InvalidOperationException("MessageId is missing");
+                }
+
+                using var scope = _scopeFactory.CreateScope();
+                var dbContext = scope.ServiceProvider.GetRequiredService<PnLDbContext>();
                 var pnlService = scope.ServiceProvider.GetRequiredService<IPnLService>();
+
+                // Start database transaction
+                await using var transaction = await dbContext.Database.BeginTransactionAsync();
+
+                // Check duplicate message
+                var isDuplicate = await dbContext.ProcessedMessages.AnyAsync(x => x.MessageId == messageId);
+
+                if (isDuplicate)
+                {
+                    _logger.LogWarning("Duplicate message detected. MessageId: {MessageId}", messageId);
+                    await transaction.RollbackAsync();
+                    await channel.BasicAckAsync(eventArgs.DeliveryTag, false);
+                    return;
+                }
+
+                // Process PnL record
                 await pnlService.ProcessRecordsAsync(new List<PnLCSVRow> { row }, "RabbitMQ");
 
-                await channel.BasicAckAsync(eventArgs.DeliveryTag,false);
+                // Store processed MessageId
+                dbContext.ProcessedMessages.Add(new ProcessedMessage
+                {
+                    MessageId = messageId,
+                    ProcessedDateTime = DateTime.UtcNow
+                });
 
-                _logger.LogInformation("PnL message processed successfully");
+                await dbContext.SaveChangesAsync();
+
+                // Commit database transaction
+                await transaction.CommitAsync();
+                isCommitted = true;
+
+                // Send SignalR notification after successful commit
+                try
+                {
+                    var notificationService = scope.ServiceProvider.GetRequiredService<IPnLNotificationService>();
+
+                    await notificationService.NotifyPnLRecordsUpdatedAsync();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "SignalR notification failed");
+                }
+
+                // Acknowledge RabbitMQ message
+                await channel.BasicAckAsync(eventArgs.DeliveryTag, false);
+                _logger.LogInformation("PnL message processed successfully. MessageId: {MessageId}", messageId);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex,"Message processing failed");
+                _logger.LogError(ex, "Message processing failed");
 
-                await HandleRetryAsync( channel,eventArgs);
+                if (isCommitted)
+                {
+                    _logger.LogWarning("Database already committed. Skipping retry publication.");
+                    return;
+                }
+
+                await HandleRetryAsync(channel, eventArgs);
             }
         }
-
 
         /// <summary>
         /// Handles message failures as whether message should be retried or moved to
         /// dead-letter queue after the retry limit is reached.
         /// </summary>
-        private async Task HandleRetryAsync(IChannel channel,BasicDeliverEventArgs eventArgs)
+        private async Task HandleRetryAsync(IChannel channel, BasicDeliverEventArgs eventArgs)
         {
             try
             {
                 var headers = eventArgs.BasicProperties.Headers;
-
                 var retryCount = 0;
 
-                if (headers != null &&headers.TryGetValue("x-retry-count", out var count))
+                if (headers != null && headers.TryGetValue("x-retry-count", out var count))
                 {
-                    retryCount =Convert.ToInt32(count);
+                    retryCount = Convert.ToInt32(count);
                 }
 
                 if (retryCount < _settings.MaxRetryCount)
                 {
-                    await PublishToRetryQueueAsync( channel,eventArgs,retryCount + 1);
+                    await PublishToRetryQueueAsync(channel, eventArgs, retryCount + 1);
                 }
                 else
                 {
-                    await PublishToDeadLetterQueueAsync( channel,eventArgs,retryCount);
+                    await PublishToDeadLetterQueueAsync(channel, eventArgs, retryCount);
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Retry handler failed");
-
-                await channel.BasicNackAsync( eventArgs.DeliveryTag,false, true);
+                await channel.BasicNackAsync(eventArgs.DeliveryTag, false, true);
             }
         }
 
         /// <summary>
         /// Publishes a message to the dead-letter queue after 3 retry attempts 
         /// </summary>
-        private async Task PublishToRetryQueueAsync(IChannel channel,BasicDeliverEventArgs eventArgs,int retryCount)
+        private async Task PublishToRetryQueueAsync(IChannel channel, BasicDeliverEventArgs eventArgs, int retryCount)
         {
             var properties = new BasicProperties
             {
-                Persistent = true,Headers = new Dictionary<string, object?>
-        {
-            { "x-retry-count", retryCount }
-        }
+                MessageId = eventArgs.BasicProperties.MessageId,
+                Persistent = true,
+                Headers = new Dictionary<string, object?>
+                 {
+                     { "x-retry-count", retryCount }
+                 }
             };
 
             await channel.BasicPublishAsync(
@@ -192,21 +249,20 @@ namespace PnL.Infrastructure.Messaging
                 basicProperties: properties,
                 body: eventArgs.Body);
 
-            await channel.BasicAckAsync(
-                eventArgs.DeliveryTag,
-                false);
-
+            await channel.BasicAckAsync(eventArgs.DeliveryTag,false);
             _logger.LogWarning("Message sent to retry queue. Retry Count: {RetryCount}", retryCount);
         }
 
-        private async Task PublishToDeadLetterQueueAsync(IChannel channel,BasicDeliverEventArgs eventArgs, int retryCount)
+        private async Task PublishToDeadLetterQueueAsync(IChannel channel, BasicDeliverEventArgs eventArgs, int retryCount)
         {
             var properties = new BasicProperties
             {
-                Persistent = true, Headers = new Dictionary<string, object?>
-        {
-            { "x-retry-count", retryCount }
-        }
+                MessageId = eventArgs.BasicProperties.MessageId,
+                Persistent = true,
+                Headers = new Dictionary<string, object?>
+                 {
+                     { "x-retry-count", retryCount }
+                 }
             };
 
             await channel.BasicPublishAsync(
@@ -216,8 +272,7 @@ namespace PnL.Infrastructure.Messaging
                 basicProperties: properties,
                 body: eventArgs.Body);
 
-            await channel.BasicAckAsync( eventArgs.DeliveryTag,false);
-
+            await channel.BasicAckAsync(eventArgs.DeliveryTag, false);
             _logger.LogError("Maximum retries reached. Message moved to DLQ.");
         }
     }

@@ -46,7 +46,7 @@ namespace PnL.Application.Services
             await _repository.SaveRecordsAsync(records);
         }
 
-        public async Task ProcessRecordsAsync( List<PnLCSVRow> rows,string inputSource)
+        public async Task ProcessRecordsAsync( List<PnLCSVRow> rows,string inputSource, bool notify = true)
         {
             var records = rows.Select(row => new PnLRecord
             {
@@ -61,7 +61,11 @@ namespace PnL.Application.Services
             }).ToList();
 
             await _repository.SaveRecordsAsync(records);
-            await _notificationService.NotifyPnLRecordsUpdatedAsync();
+
+            if (notify)
+            {
+                await _notificationService.NotifyPnLRecordsUpdatedAsync();
+            }
         }
     }
 }
