@@ -7,9 +7,9 @@ public class PnLRecord
     public int AccountNumber { get; set; }
     public int PnlAmount { get; set; }
     public string? ProcessingStatus { get; set; }
-    public string? ExclusionReason { get; set; }
-    public string? FailureReason { get; set; }
+    public string? ExclusionReason { get; set; }    
     public string? InputSource { get; set; }
+    public int? UserId { get; set; }
     public DateTime ReceivedDateTime { get; set; }
     public DateTime? ProcessedDateTime { get; set; }
 }

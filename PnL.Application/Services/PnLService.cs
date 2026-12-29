@@ -56,6 +56,7 @@ namespace PnL.Application.Services
                 ProcessingStatus = row.PnLAmount == 0 ? "Excluded": "Valid",
                 ExclusionReason = row.PnLAmount == 0 ? "PnL amount is zero"  : null,
                 InputSource = inputSource,
+                UserId = 1,
                 ReceivedDateTime = DateTime.UtcNow,
                 ProcessedDateTime = DateTime.UtcNow
             }).ToList();

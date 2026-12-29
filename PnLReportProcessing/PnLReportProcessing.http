@@ -1,6 +1,22 @@
-@PnLReportProcessing_HostAddress = http://localhost:5004
+@host = https://localhost:7087
 
-GET {{PnLReportProcessing_HostAddress}}/weatherforecast/
-Accept: application/json
+# @name login
+POST {{host}}/api/Login
+Content-Type: application/json
+
+{
+  "username": "admin@pnl.com",
+  "password": "Admin@123"
+}
 
 ###
+
+POST {{host}}/api/PnL/realtime-feed
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "SourceSystem": "TradingSystem",
+  "AccountNumber": 9000,
+  "PnLAmount": 2500
+}

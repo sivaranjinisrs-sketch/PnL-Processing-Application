@@ -5,10 +5,10 @@ using PnL.Domain.Entities;
 using PnL.Infrastructure.Database;
 namespace PnL.Infrastructure.Repositories
 {
-    public class PnLRepositroy : IPnLRepository
+    public class PnLRepository : IPnLRepository
     {
         private readonly PnLDbContext _dbcontect;
-        public PnLRepositroy(PnLDbContext dbContext)
+        public PnLRepository(PnLDbContext dbContext)
         {
             _dbcontect = dbContext;
         }

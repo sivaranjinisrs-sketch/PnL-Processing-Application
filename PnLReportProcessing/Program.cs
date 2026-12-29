@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using PnL.Infrastructure.Database;
-using PnL.Infrastructure.Repositories;
 using PnL.Application.Interfaces;
 using PnL.Application.Services;
-using PnLReportProcessing.Hubs;
+using PnL.Infrastructure.Database;
 using PnL.Infrastructure.Messaging;
-using PnLReportProcessing.Services;
+using PnL.Infrastructure.Repositories;
+using PnLReportProcessing.Extensions;
+using PnLReportProcessing.Hubs;
 using PnLReportProcessing.Middleware;
+using PnLReportProcessing.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,11 +33,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection("RabbitMQ"));
 
-builder.Services.AddScoped<IPnLRepository, PnLRepositroy>();
+builder.Services.AddScoped<ILoginRepository, LoginRepository>();
+builder.Services.AddScoped<ILoginService, LoginService>();
+builder.Services.AddScoped<IPnLRepository, PnLRepository>();    
 builder.Services.AddScoped<IPnLService, PnLService>();
 builder.Services.AddHostedService<PnLMessageConsumer>();
 builder.Services.AddSingleton<PnLMessagePublisher>();
 builder.Services.AddScoped<IPnLNotificationService, PnLNotificationService>();
+
+builder.Services.AddJwtAuth(builder.Configuration);  
 
 var app = builder.Build();
 
@@ -58,6 +63,7 @@ if (app.Environment.IsDevelopment())
 app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors("AngularPolicy");
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<PnLHub>("/pnlHub");
