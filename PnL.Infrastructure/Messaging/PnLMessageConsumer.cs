@@ -150,7 +150,7 @@ namespace PnL.Infrastructure.Messaging
                 }
 
                 // Process PnL record
-                await pnlService.ProcessRecordsAsync(new List<PnLCSVRow> { row }, "RabbitMQ");
+                await pnlService.ProcessRecordsAsync(new List<PnLCSVRow> { row }, "RabbitMQ", notify:false);
 
                 // Store processed MessageId
                 dbContext.ProcessedMessages.Add(new ProcessedMessage

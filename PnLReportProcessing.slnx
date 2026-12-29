@@ -2,5 +2,6 @@
   <Project Path="PnL.Application/PnL.Application.csproj" />
   <Project Path="PnL.Domain/PnL.Domain.csproj" />
   <Project Path="PnL.Infrastructure/PnL.Infrastructure.csproj" />
+  <Project Path="PnL.Tests/PnL.Tests.csproj" Id="6086323b-35f5-4d59-8202-55fa0f28cbb5" />
   <Project Path="PnLReportProcessing/PnLReportProcessing.csproj" />
 </Solution>

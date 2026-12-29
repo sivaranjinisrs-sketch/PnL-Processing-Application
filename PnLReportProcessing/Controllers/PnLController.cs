@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PnL.Application.DTO;
 using PnL.Application.Interfaces;
 using PnL.Application.Services;
@@ -8,6 +9,7 @@ using System.Text;
 
 namespace PnLReportProcessing.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/PnL")]
     public class PnLController : ControllerBase
@@ -90,24 +92,49 @@ namespace PnLReportProcessing.Controllers
             var rows = new List<PnLCSVRow>();
             // Read CSV file
             using var reader = new StreamReader(file.OpenReadStream());
-            // Skip header
-            reader.ReadLine();
+            var header = reader.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(header))
+            {
+                return BadRequest(
+                    "CSV file is empty. Please upload a CSV file with valid records.");
+            }
 
             string? line;
 
             while ((line = reader.ReadLine()) != null)
             {
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
                 var columns = line.Split(',');
+                if (columns.Length != 3) {
+                    return BadRequest("Invalid CSV format. Missing Columns");
+                }
 
-                if (columns.Length != 3)
-                    return BadRequest("Invalid CSV format.");
+                if (!int.TryParse(columns[1].Trim(), out int accountNumber))
+                {
+                    return BadRequest("Invalid Account Number. Please upload a CSV file with valid numeric values.");
+                }
+
+                if (!int.TryParse(columns[2].Trim(), out int pnlAmount))
+                {
+                    return BadRequest("Invalid PnL Amount. Please upload a CSV file with valid numeric values.");
+                }
+
 
                 rows.Add(new PnLCSVRow
                 {
-                    SourceSystem = columns[0],
-                    AccountNumber = int.Parse(columns[1]),
-                    PnLAmount = int.Parse(columns[2])
+                    SourceSystem = columns[0].Trim(),
+                    AccountNumber = accountNumber,
+                    PnLAmount = pnlAmount
                 });
+            }
+            // Check whether CSV contains data rows
+            if (rows.Count == 0)
+            {
+                return BadRequest("CSV file contains no records.");
             }
 
             // Process records through Application service
@@ -123,7 +150,7 @@ namespace PnLReportProcessing.Controllers
         }
 
 
-        [HttpGet("download")]
+        [HttpGet("download-report")]
         // Download all saved records from the DB based on reportType
         public async Task<IActionResult> DownloadPnLReport([FromQuery] string reportType)
         {
@@ -137,7 +164,7 @@ namespace PnLReportProcessing.Controllers
             {
                 records = await _pnlService.GetValidRecordsAsync();
             }
-            if (reportType.Equals("Excluded", StringComparison.OrdinalIgnoreCase))
+            else if (reportType.Equals("Excluded", StringComparison.OrdinalIgnoreCase))
             {
                 records = await _pnlService.GetExcludedRecordsAsync();
             }
@@ -148,7 +175,7 @@ namespace PnLReportProcessing.Controllers
 
             var csv = new StringBuilder();
 
-            csv.AppendLine("SourceSystem,AccountNumber,PnlAmount,ProcessingStatus,InputSource");
+            csv.AppendLine("SourceSystem,AccountNumber,PnlAmount,ProcessingStatus,InputSource,ReceivedDate,ProcessedDate");
 
             foreach (var record in records)
             {
@@ -157,7 +184,9 @@ namespace PnLReportProcessing.Controllers
                     $"{record.AccountNumber}," +
                     $"{record.PnlAmount}," +
                     $"{record.ProcessingStatus}," +
-                    $"{record.InputSource}"
+                    $"{record.InputSource},"+
+                    $"{record.ReceivedDateTime},"+
+                    $"{record.ProcessedDateTime}"
                 );
             }
 
